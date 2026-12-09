@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=mirrorblack
+ModuleName=script
+
+[script]
+ScriptFile=/usr/share/plymouth/themes/mirrorblack/mirrorblack.script
+ImageDir=/usr/share/plymouth/themes/mirrorblack
