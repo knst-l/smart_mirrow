@@ -1,0 +1,2 @@
+# Запись для /tmp в /etc/fstab; остальные записи файла сохраняются.
+tmpfs /tmp tmpfs nosuid,nodev,size=100M 0 0
