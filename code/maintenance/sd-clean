@@ -1,0 +1,5 @@
+#!/bin/bash
+# Еженедельная очистка кэша пакетов и старых системных журналов.
+apt clean
+journalctl --vacuum-size=50M
+find /var/log -name "*.gz" -mtime +14 -delete
