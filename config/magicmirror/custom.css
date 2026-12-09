@@ -1,0 +1,142 @@
+/* Общие пользовательские стили интерфейса умного зеркала. */
+
+/* Приветствие. */
+.compliments {
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+/* Календарь праздников. */
+.module.calendar {
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+/* Внешний контейнер модуля; .module исключает внутренний блок расписания. */
+.region.bottom.bar .module.MMM-IstuRaspisanie {
+    display: block !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+/* Область содержимого модуля MagicMirror². */
+.region.bottom.bar .module.MMM-IstuRaspisanie .module-content {
+    width: 100% !important;
+    max-width: none !important;
+    font-size: 20px !important;
+    line-height: 1.35;
+    text-align: left;
+}
+
+/* Внутренний контейнер расписания. */
+.region.bottom.bar .module.MMM-IstuRaspisanie .MMM-IstuRaspisanie {
+    display: block !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: none !important;
+    text-align: left;
+}
+
+/* Сетка расписания с двумя равными колонками. */
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-day-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 40px;
+    width: 100% !important;
+    align-items: start;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-day {
+    min-width: 0;
+    text-align: left;
+    margin-bottom: 6px;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-day-title {
+    font-size: 23px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
+    padding-bottom: 4px;
+    margin-bottom: 9px;
+    text-align: left;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-lesson {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 12px !important;
+    margin: 0 0 10px 0 !important;
+    text-align: left;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-time {
+    flex: 0 0 58px !important;
+    min-width: 58px !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #a8d4ff !important;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-lesson-title {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    overflow-wrap: anywhere;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-meta {
+    font-size: 16px !important;
+    color: #c0c0c0 !important;
+    margin-top: 3px !important;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-past {
+    opacity: 0.35 !important;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-free {
+    color: #a8c8a8 !important;
+    font-size: 17px !important;
+    padding: 3px 0;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-not-published {
+    color: #c9ad78 !important;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-error {
+    color: #ff7777 !important;
+    font-size: 16px !important;
+    overflow-wrap: anywhere;
+}
+
+.region.bottom.bar .module.MMM-IstuRaspisanie .rasp-footer {
+    font-size: 13px !important;
+    color: #888888 !important;
+    margin-top: 6px !important;
+    text-align: center;
+}
+
+/* Новостная лента. */
+.newsfeed {
+    font-size: 20px !important;
+    line-height: 1.35;
+}
+
+.newsfeed .bright,
+.newsfeed .newsfeed-title {
+    font-size: 20px !important;
+}
+
+.newsfeed .dimmed,
+.newsfeed .newsfeed-source,
+.newsfeed .newsfeed-date {
+    font-size: 16px !important;
+}
