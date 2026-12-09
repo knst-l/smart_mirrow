@@ -1,0 +1,4 @@
+#!/bin/sh
+# Поворот изображения и запуск интерфейса зеркала в браузере.
+wlr-randr --output HDMI-A-1 --transform 90 &
+chromium --kiosk --disable-infobars --noerrdialogs --disable-features=Translate http://localhost:8080 &
