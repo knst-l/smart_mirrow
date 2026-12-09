@@ -1,0 +1,24 @@
+# Исходный архив и локальные материалы разбора.
+/.review/
+/IoT/
+/IoT.zip
+/f89c76a3-72d3-4768-a0e5-4694a5fae2d1.jpg
+
+# Локальные настройки с паролями.
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+
+# Кэш, окружения и зависимости.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+*.log
+
+# Служебные файлы операционной системы.
+.DS_Store
+Thumbs.db
