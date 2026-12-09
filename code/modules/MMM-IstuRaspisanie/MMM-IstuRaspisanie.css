@@ -1,0 +1,74 @@
+/* Стили расписания: колонки дней, занятия, подписи и состояния загрузки. */
+.MMM-IstuRaspisanie {
+    width: 100%;
+    max-width: 96vw;
+    font-size: 13px;
+    line-height: 1.18;
+    opacity: 0.78;
+}
+
+.MMM-IstuRaspisanie .rasp-day-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.MMM-IstuRaspisanie .rasp-day {
+    min-width: 0;
+    margin-bottom: 5px;
+}
+
+.MMM-IstuRaspisanie .rasp-day-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #d0d0d0;
+    border-bottom: 1px solid rgba(255,255,255,0.22);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+}
+
+.MMM-IstuRaspisanie .rasp-lesson {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 0 0 5px 0;
+}
+
+.MMM-IstuRaspisanie .rasp-time {
+    min-width: 39px;
+    font-weight: 600;
+    color: #c7c7c7;
+    font-size: 12px;
+}
+
+.MMM-IstuRaspisanie .rasp-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.MMM-IstuRaspisanie .rasp-lesson-title {
+    color: #dedede;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.MMM-IstuRaspisanie .rasp-meta {
+    color: #999999;
+    font-size: 11px;
+    margin-top: 1px;
+}
+
+.MMM-IstuRaspisanie .rasp-past { opacity: 0.35; }
+.MMM-IstuRaspisanie .rasp-free { color: #a8c8a8; font-size: 12px; padding: 3px 0; }
+.MMM-IstuRaspisanie .rasp-not-published { color: #c9ad78; }
+.MMM-IstuRaspisanie .rasp-error { color: #ff7777; font-size: 12px; max-width: 96vw; overflow-wrap: anywhere; }
+.MMM-IstuRaspisanie .rasp-footer { color: #777; font-size: 10px; margin-top: 4px; }
+
+@media (max-width: 500px) {
+    .MMM-IstuRaspisanie .rasp-day-grid { gap: 9px; }
+    .MMM-IstuRaspisanie .rasp-day-title { font-size: 13px; }
+    .MMM-IstuRaspisanie .rasp-time { min-width: 34px; font-size: 11px; }
+    .MMM-IstuRaspisanie .rasp-lesson-title { font-size: 12px; }
+    .MMM-IstuRaspisanie .rasp-meta { font-size: 10px; }
+}
