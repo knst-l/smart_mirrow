@@ -6,7 +6,7 @@ Requires=mirror-panel.service
 [Service]
 User=root
 EnvironmentFile=/etc/mirror/mirror.env
-ExecStart=/usr/bin/python3 /home/pi/mirror-scripts/motion.py 180
+ExecStart=/home/pi/mirror-scripts/.venv/bin/python /home/pi/mirror-scripts/motion.py 180
 Restart=always
 RestartSec=3
 
