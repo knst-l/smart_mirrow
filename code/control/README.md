@@ -1,5 +1,12 @@
 ### Управление экраном и подсветкой
 
+Файлы `config/` хранятся в ветке `configuration`. Перед выполнением команд установки — получение этой папки в локальную копию репозитория:
+
+```bash
+git fetch origin configuration
+git restore --source=FETCH_HEAD -- config
+```
+
 В этой папке находятся скрипты управления экраном и адресной подсветкой зеркала.
 
 | Файл | Назначение |
@@ -88,7 +95,7 @@ sudo /home/pi/mirror-scripts/.venv/bin/python /home/pi/mirror-scripts/led.py whi
 
 #### Настройка пароля и автозапуска панели
 
-Пароль задаётся переменной `MIRROR_PASSWORD`. Образец файла настроек находится в [config/control/mirror.env.example](../../config/control/mirror.env.example). На устройстве используется `/etc/mirror/mirror.env`. Этот файл содержит выбранный владельцем пароль; в репозитории хранится образец с пустым значением.
+Пароль задаётся переменной `MIRROR_PASSWORD`. Образец файла настроек находится в [config/control/mirror.env.example](https://github.com/knst-l/smart_mirrow/blob/configuration/config/control/mirror.env.example). На устройстве используется `/etc/mirror/mirror.env`. Этот файл содержит выбранный владельцем пароль; в репозитории хранится образец с пустым значением.
 
 1. Копирование скрипта панели в рабочую папку. Команды выполняются на Raspberry Pi из корня репозитория:
 
@@ -110,7 +117,7 @@ sudo install -m 600 config/control/mirror.env.example /etc/mirror/mirror.env
 sudo nano /etc/mirror/mirror.env
 ```
 
-4. Копирование [службы mirror-panel](../../config/systemd/mirror-panel.service) и включение автозапуска:
+4. Копирование [службы mirror-panel](https://github.com/knst-l/smart_mirrow/blob/configuration/config/systemd/mirror-panel.service) и включение автозапуска:
 
 ```bash
 sudo cp config/systemd/mirror-panel.service /etc/systemd/system/
@@ -148,7 +155,7 @@ sudo systemctl enable --now mirror-panel.service
 cp code/control/motion.py /home/pi/mirror-scripts/motion.py
 ```
 
-2. Копирование [службы mirror-motion](../../config/systemd/mirror-motion.service) и включение автозапуска:
+2. Копирование [службы mirror-motion](https://github.com/knst-l/smart_mirrow/blob/configuration/config/systemd/mirror-motion.service) и включение автозапуска:
 
 ```bash
 sudo cp config/systemd/mirror-motion.service /etc/systemd/system/
