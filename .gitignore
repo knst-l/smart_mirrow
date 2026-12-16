@@ -25,3 +25,6 @@ node_modules/
 # Служебные файлы операционной системы.
 .DS_Store
 Thumbs.db
+
+# Системные настройки сохраняются в ветке configuration.
+/config/
