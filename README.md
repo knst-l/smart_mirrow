@@ -47,11 +47,11 @@
 
 #### Фотографии
 
-| Информационный экран | Панель управления |
+| Готовое зеркало | Сборка с обратной стороны |
 | --- | --- |
-| <a href="photos/interface/magicmirror-screen.jpg"><img src="photos/interface/magicmirror-screen.jpg" height="360" alt="Информационный экран MagicMirror²"></a> | <a href="photos/interface/control-panel.jpg"><img src="photos/interface/control-panel.jpg" height="360" alt="Панель управления зеркалом на телефоне"></a> |
+| <a href="photos/finished/smart-mirror.jpg"><img src="photos/finished/smart-mirror.jpg" height="360" alt="Готовое умное зеркало с подсветкой и информационным экраном"></a> | <a href="photos/assembly/mirror-rear-assembly.jpg"><img src="photos/assembly/mirror-rear-assembly.jpg" height="360" alt="Крепление Raspberry Pi, узлов питания и проводов с обратной стороны зеркала"></a> |
 
-[Фотографии компонентов, подключений, интерфейса и проверки охлаждения](photos/README.md)
+[Все фотографии проекта: готовое зеркало, сборка, компоненты, подключения, интерфейс и проверка охлаждения](photos/README.md)
 
 #### Источник идеи
 
