@@ -53,7 +53,7 @@ MIRROR_WIFI_HOME_UUID=UUID_HOME_PROFILE
 MIRROR_WIFI_PHONE_UUID=UUID_PHONE_PROFILE
 ```
 
-Образец всех параметров находится в [mirror.env.example](../config/control/mirror.env.example). Пароль панели задаётся строкой `MIRROR_PASSWORD`. Пароли Wi-Fi сохраняет NetworkManager; панель их не получает и не показывает.
+Образец всех параметров находится в [mirror.env.example](https://github.com/knst-l/smart_mirrow/blob/configuration/config/control/mirror.env.example). Пароль панели задаётся строкой `MIRROR_PASSWORD`. Пароли Wi-Fi сохраняет NetworkManager; панель их не получает и не показывает.
 
 3. Перезапуск панели и обработчика датчика:
 
