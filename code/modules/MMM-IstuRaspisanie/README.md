@@ -44,7 +44,7 @@
 
 3. Перезапуск MagicMirror² и обновление страницы интерфейса.
 
-Общее оформление интерфейса зеркала находится в [конфигурации и пользовательских стилях MagicMirror²](../../../config/magicmirror/README.md).
+Общее оформление интерфейса зеркала находится в [конфигурации и пользовательских стилях MagicMirror²](https://github.com/knst-l/smart_mirrow/blob/configuration/config/magicmirror/README.md).
 
 #### Настройки
 
