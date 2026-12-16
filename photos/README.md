@@ -17,6 +17,7 @@
 | <a href="assembly/raspberry-wiring-overview.jpg"><img src="assembly/raspberry-wiring-overview.jpg" width="280" alt="Raspberry Pi с радиаторами и проводами подключения, общий вид платы."></a> | Raspberry Pi с радиаторами и проводами подключения, общий вид платы. |
 | <a href="assembly/gpio-connections-side.jpg"><img src="assembly/gpio-connections-side.jpg" width="280" alt="Разъём GPIO с подключёнными проводами, вид со стороны платы."></a> | Разъём GPIO с подключёнными проводами, вид со стороны платы. |
 | <a href="assembly/mirror-rear-assembly.jpg"><img src="assembly/mirror-rear-assembly.jpg" width="280" alt="Сборка с обратной стороны зеркала: крепление Raspberry Pi, узлы питания и прокладка проводов."></a> | Сборка с обратной стороны зеркала: крепление Raspberry Pi, узлы питания и прокладка проводов. |
+| <a href="assembly/frame-and-led-strip.jpg"><img src="assembly/frame-and-led-strip.jpg" width="280" alt="Рама зеркала во время сборки: установка светодиодной ленты и прокладка проводов."></a> | Рама зеркала во время сборки: установка светодиодной ленты и прокладка проводов. |
 
 #### Компоненты
 
