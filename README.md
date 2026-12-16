@@ -61,7 +61,7 @@
 #### Код проекта
 
 - [Модуль расписания MMM-IstuRaspisanie](code/modules/MMM-IstuRaspisanie/README.md)
-- [Конфигурация и оформление MagicMirror²](config/magicmirror/README.md)
+- [Конфигурация и оформление MagicMirror²](https://github.com/knst-l/smart_mirrow/blob/configuration/config/magicmirror/README.md)
 - [Управление экраном и подсветкой](code/control/README.md)
 - [Домашний Wi-Fi и точка доступа телефона](docs/wifi.md)
 
