@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 User=root
 EnvironmentFile=/etc/mirror/mirror.env
-ExecStart=/usr/bin/python3 /home/pi/mirror-scripts/panel.py
+ExecStart=/home/pi/mirror-scripts/.venv/bin/python /home/pi/mirror-scripts/panel.py
 Restart=always
 RestartSec=3
 
