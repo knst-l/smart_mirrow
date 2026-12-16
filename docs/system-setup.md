@@ -11,6 +11,10 @@
 | [config/plymouth/mirrorblack.plymouth](../config/plymouth/mirrorblack.plymouth) | Описание темы загрузки `mirrorblack` | `/usr/share/plymouth/themes/mirrorblack/mirrorblack.plymouth` |
 | [config/plymouth/mirrorblack.script](../config/plymouth/mirrorblack.script) | Чёрный фон загрузочной заставки | `/usr/share/plymouth/themes/mirrorblack/mirrorblack.script` |
 | [config/labwc/autostart](../config/labwc/autostart) | Поворот изображения и запуск Chromium с интерфейсом зеркала | `~/.config/labwc/autostart` |
+| [code/control/mirror-kiosk.sh](../code/control/mirror-kiosk.sh) | Включение экрана, ожидание сервера и запуск браузера | `/home/pi/mirror-scripts/mirror-kiosk.sh` |
+| [config/labwc/rc.xml](../config/labwc/rc.xml) | Отключение автоматического включения вновь обнаруженных выходов | Дополнение к `~/.config/labwc/rc.xml` |
+| [config/labwc/environment.example](../config/labwc/environment.example) | Настройка графического вывода после сна | Дополнение к `~/.config/labwc/environment` |
+| [config/systemd/magicmirror.service](../config/systemd/magicmirror.service) | Автозапуск сервера MagicMirror | `/etc/systemd/system/magicmirror.service` |
 | [config/journald/size.conf](../config/journald/size.conf) | Ограничение объёма и срока хранения системного журнала | `/etc/systemd/journald.conf.d/size.conf` |
 | [config/storage/fstab.tmpfs.example](../config/storage/fstab.tmpfs.example) | Запись для размещения `/tmp` в tmpfs | Строка в `/etc/fstab` |
 | [code/maintenance/sd-clean](../code/maintenance/sd-clean) | Еженедельная очистка кэша пакетов и старых журналов | `/etc/cron.weekly/sd-clean` |
@@ -47,18 +51,48 @@ plymouth-set-default-theme
 
 #### Графический автозапуск
 
-В автозапуске labwc используются две команды: поворот выхода `HDMI-A-1` на 90 градусов и открытие `http://localhost:8080` в Chromium в режиме киоска.
+В автозапуске labwc запускается `mirror-kiosk.sh`. Скрипт явно включает `HDMI-A-1`, поворачивает его на 90 градусов, ожидает готовности `http://127.0.0.1:8080/` до двух минут и запускает Chromium в режиме киоска.
 
 MagicMirror² обслуживает информационный интерфейс на порту 8080, а браузер отображает его на экране устройства. Файл автозапуска отвечает за браузер и ориентацию изображения.
 
 1. Создание пользовательской папки настроек labwc:
 
 ```bash
-mkdir -p ~/.config/labwc
+sudo apt install -y wlr-randr chromium curl
+mkdir -p ~/.config/labwc /home/pi/.local/state /home/pi/mirror-scripts
+install -m 755 code/control/mirror-kiosk.sh /home/pi/mirror-scripts/mirror-kiosk.sh
 ```
 
 2. Добавление строк поворота и запуска браузера из `config/labwc/autostart` в `~/.config/labwc/autostart`. Сохранение остальных нужных записей установленной системы.
-3. Применение настроек при следующем входе в графическую сессию.
+3. Добавление `<autoEnableOutputs>no</autoEnableOutputs>` внутрь `<core>` пользовательского `rc.xml` по [образцу](../config/labwc/rc.xml). При наличии других настроек они сохраняются. Явное включение выхода в `mirror-kiosk.sh` обеспечивает запуск изображения при таком значении.
+4. Добавление строки `WLR_DRM_FORCE_LIBLIFTOFF=0` в пользовательский `environment` по [образцу](../config/labwc/environment.example), с сохранением настроек клавиатуры и других переменных.
+5. Отключение строки `/usr/bin/kanshi &` в `/etc/xdg/labwc/autostart` комментарием `#`. В этой конфигурации выбором состояния и поворота выхода управляют скрипты зеркала.
+6. Применение графических настроек после нового входа в сессию или перезагрузки. Выбор DRM-интерфейса через `WLR_DRM_FORCE_LIBLIFTOFF` требует нового запуска labwc.
+
+Обход `WLR_DRM_FORCE_LIBLIFTOFF=0` использован после отказов возврата экрана из сна с ошибками `Swapchain ... failed test` и `drmCrtcGetSequence: Invalid argument`. После изменения и перезагрузки работа сна и пробуждения восстановилась. Аналогичный обход описан в [документации Conductor-Desktop для Raspberry Pi](https://docs.conductor-mcp.io/platforms/linux/raspberry-pi/#never-let-the-display-sleep).
+
+#### Автозапуск сервера MagicMirror
+
+В рабочей установке MagicMirror расположен в `/home/pi/MagicMirror` и запускается как сервер; интерфейс отображает отдельный браузер. Служба использует установленный Node.js с поддержкой `node --run` и зависимости MagicMirror, установленные в его папке.
+
+1. Копирование службы и включение автозапуска:
+
+```bash
+sudo install -m 644 config/systemd/magicmirror.service /etc/systemd/system/magicmirror.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now magicmirror.service
+```
+
+2. Просмотр состояния и журнала:
+
+```bash
+systemctl status magicmirror.service --no-pager
+journalctl -u magicmirror.service -n 50 --no-pager
+```
+
+#### Сети Wi-Fi
+
+Домашняя сеть и раздача телефона сохраняются в NetworkManager. Их приоритеты, настройка кнопок панели и проверка переключения описаны в [инструкции Wi-Fi](wifi.md).
 
 #### Ограничение системного журнала
 
