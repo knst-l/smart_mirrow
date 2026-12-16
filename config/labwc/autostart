@@ -1,4 +1,0 @@
-#!/bin/sh
-# Запуск браузера после включения и поворота экрана.
-mkdir -p /home/pi/.local/state
-/home/pi/mirror-scripts/mirror-kiosk.sh >> /home/pi/.local/state/mirror-kiosk.log 2>&1 &
