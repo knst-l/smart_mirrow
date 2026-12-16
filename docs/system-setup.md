@@ -1,22 +1,29 @@
 ### Системные настройки Raspberry Pi
 
+Файлы `config/` хранятся в ветке `configuration`. Перед выполнением команд установки — получение этой папки в локальную копию репозитория:
+
+```bash
+git fetch origin configuration
+git restore --source=FETCH_HEAD -- config
+```
+
 Для работы зеркала настроены оформление загрузки, запуск браузера в графической сессии, вертикальная ориентация экрана и обслуживание microSD. Графический интерфейс использует Wayland с композитором labwc.
 
 #### Файлы настроек
 
 | Файл в репозитории | Назначение | Размещение на Raspberry Pi |
 | --- | --- | --- |
-| [config/boot/cmdline.extra.example](../config/boot/cmdline.extra.example) | Параметры скрытия обычных загрузочных сообщений и включения заставки | Дополнение к единственной строке `/boot/firmware/cmdline.txt` |
-| [config/boot/config.txt.extra.example](../config/boot/config.txt.extra.example) | Отключение радужной заставки firmware | Дополнение к `/boot/firmware/config.txt` |
-| [config/plymouth/mirrorblack.plymouth](../config/plymouth/mirrorblack.plymouth) | Описание темы загрузки `mirrorblack` | `/usr/share/plymouth/themes/mirrorblack/mirrorblack.plymouth` |
-| [config/plymouth/mirrorblack.script](../config/plymouth/mirrorblack.script) | Чёрный фон загрузочной заставки | `/usr/share/plymouth/themes/mirrorblack/mirrorblack.script` |
-| [config/labwc/autostart](../config/labwc/autostart) | Поворот изображения и запуск Chromium с интерфейсом зеркала | `~/.config/labwc/autostart` |
+| [config/boot/cmdline.extra.example](https://github.com/knst-l/smart_mirrow/blob/configuration/config/boot/cmdline.extra.example) | Параметры скрытия обычных загрузочных сообщений и включения заставки | Дополнение к единственной строке `/boot/firmware/cmdline.txt` |
+| [config/boot/config.txt.extra.example](https://github.com/knst-l/smart_mirrow/blob/configuration/config/boot/config.txt.extra.example) | Отключение радужной заставки firmware | Дополнение к `/boot/firmware/config.txt` |
+| [config/plymouth/mirrorblack.plymouth](https://github.com/knst-l/smart_mirrow/blob/configuration/config/plymouth/mirrorblack.plymouth) | Описание темы загрузки `mirrorblack` | `/usr/share/plymouth/themes/mirrorblack/mirrorblack.plymouth` |
+| [config/plymouth/mirrorblack.script](https://github.com/knst-l/smart_mirrow/blob/configuration/config/plymouth/mirrorblack.script) | Чёрный фон загрузочной заставки | `/usr/share/plymouth/themes/mirrorblack/mirrorblack.script` |
+| [config/labwc/autostart](https://github.com/knst-l/smart_mirrow/blob/configuration/config/labwc/autostart) | Поворот изображения и запуск Chromium с интерфейсом зеркала | `~/.config/labwc/autostart` |
 | [code/control/mirror-kiosk.sh](../code/control/mirror-kiosk.sh) | Включение экрана, ожидание сервера и запуск браузера | `/home/pi/mirror-scripts/mirror-kiosk.sh` |
-| [config/labwc/rc.xml](../config/labwc/rc.xml) | Отключение автоматического включения вновь обнаруженных выходов | Дополнение к `~/.config/labwc/rc.xml` |
-| [config/labwc/environment.example](../config/labwc/environment.example) | Настройка графического вывода после сна | Дополнение к `~/.config/labwc/environment` |
-| [config/systemd/magicmirror.service](../config/systemd/magicmirror.service) | Автозапуск сервера MagicMirror | `/etc/systemd/system/magicmirror.service` |
-| [config/journald/size.conf](../config/journald/size.conf) | Ограничение объёма и срока хранения системного журнала | `/etc/systemd/journald.conf.d/size.conf` |
-| [config/storage/fstab.tmpfs.example](../config/storage/fstab.tmpfs.example) | Запись для размещения `/tmp` в tmpfs | Строка в `/etc/fstab` |
+| [config/labwc/rc.xml](https://github.com/knst-l/smart_mirrow/blob/configuration/config/labwc/rc.xml) | Отключение автоматического включения вновь обнаруженных выходов | Дополнение к `~/.config/labwc/rc.xml` |
+| [config/labwc/environment.example](https://github.com/knst-l/smart_mirrow/blob/configuration/config/labwc/environment.example) | Настройка графического вывода после сна | Дополнение к `~/.config/labwc/environment` |
+| [config/systemd/magicmirror.service](https://github.com/knst-l/smart_mirrow/blob/configuration/config/systemd/magicmirror.service) | Автозапуск сервера MagicMirror | `/etc/systemd/system/magicmirror.service` |
+| [config/journald/size.conf](https://github.com/knst-l/smart_mirrow/blob/configuration/config/journald/size.conf) | Ограничение объёма и срока хранения системного журнала | `/etc/systemd/journald.conf.d/size.conf` |
+| [config/storage/fstab.tmpfs.example](https://github.com/knst-l/smart_mirrow/blob/configuration/config/storage/fstab.tmpfs.example) | Запись для размещения `/tmp` в tmpfs | Строка в `/etc/fstab` |
 | [code/maintenance/sd-clean](../code/maintenance/sd-clean) | Еженедельная очистка кэша пакетов и старых журналов | `/etc/cron.weekly/sd-clean` |
 
 Службы панели и датчика находятся в `config/systemd`. Их назначение и установка описаны в разделе [управления экраном и подсветкой](../code/control/README.md).
@@ -64,8 +71,8 @@ install -m 755 code/control/mirror-kiosk.sh /home/pi/mirror-scripts/mirror-kiosk
 ```
 
 2. Добавление строк поворота и запуска браузера из `config/labwc/autostart` в `~/.config/labwc/autostart`. Сохранение остальных нужных записей установленной системы.
-3. Добавление `<autoEnableOutputs>no</autoEnableOutputs>` внутрь `<core>` пользовательского `rc.xml` по [образцу](../config/labwc/rc.xml). При наличии других настроек они сохраняются. Явное включение выхода в `mirror-kiosk.sh` обеспечивает запуск изображения при таком значении.
-4. Добавление строки `WLR_DRM_FORCE_LIBLIFTOFF=0` в пользовательский `environment` по [образцу](../config/labwc/environment.example), с сохранением настроек клавиатуры и других переменных.
+3. Добавление `<autoEnableOutputs>no</autoEnableOutputs>` внутрь `<core>` пользовательского `rc.xml` по [образцу](https://github.com/knst-l/smart_mirrow/blob/configuration/config/labwc/rc.xml). При наличии других настроек они сохраняются. Явное включение выхода в `mirror-kiosk.sh` обеспечивает запуск изображения при таком значении.
+4. Добавление строки `WLR_DRM_FORCE_LIBLIFTOFF=0` в пользовательский `environment` по [образцу](https://github.com/knst-l/smart_mirrow/blob/configuration/config/labwc/environment.example), с сохранением настроек клавиатуры и других переменных.
 5. Отключение строки `/usr/bin/kanshi &` в `/etc/xdg/labwc/autostart` комментарием `#`. В этой конфигурации выбором состояния и поворота выхода управляют скрипты зеркала.
 6. Применение графических настроек после нового входа в сессию или перезагрузки. Выбор DRM-интерфейса через `WLR_DRM_FORCE_LIBLIFTOFF` требует нового запуска labwc.
 
