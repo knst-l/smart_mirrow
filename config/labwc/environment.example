@@ -1,0 +1,2 @@
+# Дополнение к существующему ~/.config/labwc/environment.
+WLR_DRM_FORCE_LIBLIFTOFF=0
